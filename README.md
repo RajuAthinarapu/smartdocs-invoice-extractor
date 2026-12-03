@@ -128,6 +128,3 @@ I used ChatGPT as a development assistant to plan the architecture, generate a f
 - Add database migrations, concurrency-safe duplicate constraints and integration tests.
 - Add malware scanning, file content validation, encryption and production deployment hardening.
 
-## Demo: To be added
-
-Record a 3–5 minute walkthrough showing upload, extraction, validation, correction, duplicate detection and the dashboard. Do not show real confidential supplier documents.
