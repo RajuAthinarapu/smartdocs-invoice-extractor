@@ -1,0 +1,7 @@
+Vendor: Contoso Services
+Invoice Number: CS-2026-77
+Invoice Date: 20-11-2026
+Due Date: 20-12-2026
+Subtotal: 1000.00
+Tax: 180.00
+Total: 1280.00

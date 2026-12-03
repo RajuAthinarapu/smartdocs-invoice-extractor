@@ -1,0 +1,11 @@
+ABC Technologies
+Vendor: ABC Technologies
+Invoice Number: INV-1001
+Invoice Date: 25-11-2026
+Due Date: 25-12-2026
+Subtotal: 10000.00
+Tax: 1800.00
+Grand Total: 11800.00
+
+Description          Quantity    Unit Price    Amount
+Laptop support       2           5000.00       10000.00

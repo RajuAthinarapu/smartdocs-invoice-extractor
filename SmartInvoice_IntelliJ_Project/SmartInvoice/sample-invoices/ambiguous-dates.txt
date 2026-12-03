@@ -1,0 +1,7 @@
+Vendor: Delta Stationery
+Invoice Number: DS/554/26
+Invoice Date: 11/12/2026
+Due Date: 11/01/2027
+Subtotal: 2500.00
+VAT: 450.00
+Invoice Total: 2950.00

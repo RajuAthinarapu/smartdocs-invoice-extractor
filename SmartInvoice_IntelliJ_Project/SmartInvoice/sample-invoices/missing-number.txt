@@ -1,0 +1,6 @@
+Vendor: Northwind Office Supplies
+Invoice Date: 26-11-2026
+Due Date: 26-12-2026
+Subtotal: 500.00
+Tax: 90.00
+Total: 590.00

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invoice details | SmartInvoice</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body>
+<header class="topbar"><a class="brand" th:href="@{/}">Smart<span>Invoice</span></a><nav><a th:href="@{/}">Dashboard</a><a th:href="@{/invoices/upload}">Upload invoice</a></nav></header>
+<main class="container">
+    <a class="back" th:href="@{/}">← Back to dashboard</a>
+    <div class="alert success" th:if="${success}" th:text="${success}"></div>
+    <div class="alert error" th:if="${error}" th:text="${error}"></div>
+    <section class="hero compact">
+        <div><p class="eyebrow">INVOICE REVIEW</p><h1 th:text="${invoice.invoiceNumber != null ? invoice.invoiceNumber : 'Invoice details'}">Invoice</h1>
+            <p class="muted" th:text="${invoice.originalFileName}">file.pdf</p></div>
+        <span class="status large" th:classappend="${invoice.status.name()}" th:text="${#strings.replace(invoice.status.name(),'_',' ')}">Status</span>
+    </section>
+    <div class="review-banner" th:if="${invoice.reviewReasons != null and !invoice.reviewReasons.isBlank()}">
+        <strong>Why this invoice needs attention</strong>
+        <ul><li th:each="reason : ${#strings.arraySplit(invoice.reviewReasons, '\n')}" th:text="${reason}"></li></ul>
+    </div>
+    <section class="panel">
+        <div class="panel-heading"><div><h2>Extracted invoice information</h2><p class="muted">Check the values against the original invoice before confirming.</p></div></div>
+        <form method="post" th:action="@{/invoices/{id}/edit(id=${invoice.id})}" class="form-grid">
+            <label>Vendor name<input name="vendorName" th:value="${invoice.vendorName}" placeholder="Vendor name"></label>
+            <label>Invoice number<input name="invoiceNumber" th:value="${invoice.invoiceNumber}" placeholder="Invoice number"></label>
+            <label>Invoice date<input type="date" name="invoiceDate" th:value="${invoice.invoiceDate}"></label>
+            <label>Due date<input type="date" name="dueDate" th:value="${invoice.dueDate}"></label>
+            <label>Subtotal<input type="number" step="0.01" name="subtotal" th:value="${invoice.subtotal}"></label>
+            <label>Tax amount<input type="number" step="0.01" name="taxAmount" th:value="${invoice.taxAmount}"></label>
+            <label>Total amount<input type="number" step="0.01" name="totalAmount" th:value="${invoice.totalAmount}"></label>
+            <div class="form-actions"><button class="button secondary" type="submit">Save corrections and re-check</button></div>
+        </form>
+    </section>
+    <section class="panel">
+        <div class="panel-heading"><div><h2>Line items</h2><p class="muted">Line-item pattern extraction is a starter limitation; verify against the source document.</p></div></div>
+        <div class="table-wrap"><table><thead><tr><th>Description</th><th>Quantity</th><th>Unit price</th><th>Line total</th></tr></thead>
+        <tbody><tr th:each="item : ${invoice.items}"><td th:text="${item.description}"></td><td th:text="${item.quantity}"></td><td th:text="${item.unitPrice}"></td><td th:text="${item.lineTotal}"></td></tr>
+        <tr th:if="${#lists.isEmpty(invoice.items)}"><td colspan="4" class="empty">No line items were confidently identified. Check the original invoice.</td></tr></tbody></table></div>
+    </section>
+    <section class="actions">
+        <form method="post" th:action="@{/invoices/{id}/review(id=${invoice.id})}">
+            <button class="button primary" type="submit" th:disabled="${invoice.status.name() == 'NEEDS_HUMAN_REVIEW' or invoice.status.name() == 'REJECTED'}">Mark as reviewed</button>
+        </form>
+        <form method="post" th:action="@{/invoices/{id}/reject(id=${invoice.id})}">
+            <button class="button danger" type="submit" th:disabled="${invoice.status.name() == 'REJECTED'}">Reject invoice</button>
+        </form>
+    </section>
+    <p class="footnote">Review confirmation is not payment authorization. No payment is made by this application.</p>
+</main></body></html>
